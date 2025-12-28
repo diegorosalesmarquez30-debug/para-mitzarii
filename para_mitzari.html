@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Mitzari ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff5f9e, #ff9a9e);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      overflow: hidden;
+      text-align: center;
+    }
+    .intro, .card {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 30px 25px;
+      border-radius: 20px;
+      max-width: 520px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+    .card { display: none; }
+    h1 { font-size: 2.2em; margin-bottom: 10px; }
+    .btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      background: #ff2f92;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .love {
+      font-size: 1.2em;
+      line-height: 1.9;
+      margin: 20px 0;
+    }
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.8);
+      font-size: 18px;
+      animation: float 8s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="intro" id="intro">
+  <h1>Si estás leyendo esto…</h1>
+  <p class="love">Es porque te amo más de lo que imaginas ❤️</p>
+  <button class="btn" onclick="openLove()">Ábrelo si me amas</button>
+</div>
+
+<div class="card" id="card">
+  <h1>Para ti, Mitzari 💖</h1>
+  <p class="love"><strong>8 de diciembre de 2023</strong></p>
+
+  <div class="love">
+    Te amo<br>Te amo<br>Te amo<br>Te amo<br>Te amo<br>Te amo infinitamente
+  </div>
+
+  <p class="love">
+    Te amo en cada pensamiento, en cada recuerdo y en cada sueño.<br>
+    Yo sé que debo cambiar y lo estoy haciendo por ti.<br>
+    Te amo sin condiciones y sin finales.
+  </p>
+
+  <p class="love">
+    Siempre tuyo ❤️<br>
+    Diego
+  </p>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openLove() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('card').style.display = 'block';
+  document.getElementById('music').play();
+}
+
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = Math.random() > 0.5 ? '❤️' : 'Te amo';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+  heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 9000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
